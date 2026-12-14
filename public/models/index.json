@@ -1,0 +1,232 @@
+[
+  {
+    "id": "parts/body/body-floor",
+    "name": "body/body-floor",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/body/body-floor-guard",
+    "name": "body/body-floor-guard",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/body/body-lid",
+    "name": "body/body-lid",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/body/body-lid-cap",
+    "name": "body/body-lid-cap",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/body/body-zero-adapter",
+    "name": "body/body-zero-adapter",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/body/motor-mount",
+    "name": "body/motor-mount",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/camera/camera-head",
+    "name": "camera/camera-head",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/camera/camera-neck",
+    "name": "camera/camera-neck",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/grab/grab-head",
+    "name": "grab/grab-head",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/grab/grab-jaws",
+    "name": "grab/grab-jaws",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/grab/grab-neck",
+    "name": "grab/grab-neck",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-back",
+    "name": "panel/body-panel-back",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-back-zero",
+    "name": "panel/body-panel-back-zero",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-front",
+    "name": "panel/body-panel-front",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-front-zero",
+    "name": "panel/body-panel-front-zero",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-left",
+    "name": "panel/body-panel-left",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-left-zero",
+    "name": "panel/body-panel-left-zero",
+    "category": "Printed parts"
+  },
+  {
+    "id": "parts/panel/body-panel-right",
+    "name": "panel/body-panel-right",
+    "category": "Printed parts"
+  },
+  {
+    "id": "assemblies/compact/modules/floor",
+    "name": "compact/modules/floor",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/modules/grab",
+    "name": "compact/modules/grab",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/robot",
+    "name": "compact/robot",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/camera",
+    "name": "compact/steps/camera",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/head",
+    "name": "compact/steps/head",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/lid",
+    "name": "compact/steps/lid",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/motor",
+    "name": "compact/steps/motor",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/mounts",
+    "name": "compact/steps/mounts",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/stack",
+    "name": "compact/steps/stack",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/standoffs",
+    "name": "compact/steps/standoffs",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/tilt",
+    "name": "compact/steps/tilt",
+    "category": "Assemblies"
+  },
+  {
+    "id": "assemblies/compact/steps/ups",
+    "name": "compact/steps/ups",
+    "category": "Assemblies"
+  },
+  {
+    "id": "hardware/audio/buzzer",
+    "name": "audio/buzzer",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/audio/usb-microphone",
+    "name": "audio/usb-microphone",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/camera/camera-ir-175",
+    "name": "camera/camera-ir-175",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/cell-18650",
+    "name": "cell-18650",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/fasteners",
+    "name": "fasteners",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/motor/l298n-mini",
+    "name": "motor/l298n-mini",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/motor/n20-motor",
+    "name": "motor/n20-motor",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/pi/rpi-3a-plus",
+    "name": "pi/rpi-3a-plus",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/pi/rpi-3b-plus",
+    "name": "pi/rpi-3b-plus",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/pi/rpi-zero-2w",
+    "name": "pi/rpi-zero-2w",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/power/ups-2s",
+    "name": "power/ups-2s",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/servo/servo-sg90",
+    "name": "servo/servo-sg90",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/servo/servo-sg90-horns",
+    "name": "servo/servo-sg90-horns",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/terminal-block",
+    "name": "terminal-block",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/wheel/mecanum-50",
+    "name": "wheel/mecanum-50",
+    "category": "Hardware"
+  },
+  {
+    "id": "hardware/wheel/wheel-28",
+    "name": "wheel/wheel-28",
+    "category": "Hardware"
+  }
+]
