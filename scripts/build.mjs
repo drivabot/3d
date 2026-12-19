@@ -1,7 +1,7 @@
 // DrivaBot - drivabot.com
 // Builds every model: public/models/<category>/<name>.glb (the viewer site's) and images/<category>/<name>.png for
 // all (plus <name>+<word>.png for each word of its `with` list alone: its options, its choices' other values, exploded;
-// and its RENDERS: <name>+<word>+<word>.png), stl/<name>.stl for printed parts, site/robot-hero.* (scripts/hero.mjs) on a full build, then rewrites the models
+// and its RENDERS: <name>+<word>+<word>.png), stl/<name>.stl for printed parts, site/robot-hero.* and site/robot-<words>.glb (scripts/hero.mjs) on a full build, then rewrites the models
 // index and the tables of README.md. Usage: node scripts/build.mjs [name...]   (name: path under its category, e.g. motor-mount)
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path'
 import { CATEGORIES, MODELS_DIR, evaluate, listModels, missingRefs, modelIndex, refIndex, root, toGlb, toStl } from './models.mjs'
 import { checkHeaders } from './check.mjs'
 import { openRenderer } from './render.mjs'
-import { buildHero } from './hero.mjs'
+import { buildHero, buildLight } from './hero.mjs'
 
 const missingHeaders = checkHeaders()
 if (missingHeaders.length > 0) {
@@ -62,6 +62,10 @@ if (wanted.length === 0) {
   write('site/robot-hero.glb', glb)
   for (const [name, view] of Object.entries(views)) write(`site/robot-${name}.png`, view)
   console.log(`[hero] site/robot-hero.png, site/robot-hero.glb (${(glb.length / 1e6).toFixed(2)} MB), ${Object.keys(views).map((n) => `site/robot-${n}.png`).join(', ')}`)
+  for (const [words, light] of Object.entries(await buildLight())) {
+    write(`site/robot-${words}.glb`, light)
+    console.log(`[light] site/robot-${words}.glb (${(light.length / 1e6).toFixed(2)} MB)`)
+  }
 }
 await renderer.close()
 write(`${MODELS_DIR}/index.json`, JSON.stringify(modelIndex(), null, 2))
