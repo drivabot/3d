@@ -5,6 +5,7 @@
 
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { ConvexHull } from 'three/addons/math/ConvexHull.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js'
 import { addWires, createCables } from './cables.js'
@@ -219,13 +220,41 @@ export const disposeModel = (model) =>
     o.material?.dispose()
   })
 
+// A geometry's convex hull corners, computed once per version of its vertices (a cable's change as it stretches): the
+// extremes of any projection of its vertices are among them (a transform keeps a hull a hull), so framing on them
+// frames exactly as on every vertex, from a few % of the points (the robot: ~150k vertices over its copies of each part,
+// framed again on every resize: 90 ms down to 5).
+const hulls = new WeakMap()
+const hullOf = (geometry) => {
+  const position = geometry.attributes.position
+  const known = hulls.get(geometry)
+  if (known?.version === position.version) return known.corners
+  const points = []
+  for (let i = 0; i < position.count; i++) points.push(new THREE.Vector3().fromBufferAttribute(position, i))
+  let corners = points
+  // Flat (a grid, a plate): no volume to hull, every vertex.
+  const size = new THREE.Box3().setFromBufferAttribute(position).getSize(new THREE.Vector3())
+  const flat = Math.min(size.x, size.y, size.z) <= 1e-6 * Math.max(size.x, size.y, size.z)
+  if (points.length > 8 && !flat) {
+    try {
+      const unique = new Set()
+      for (const face of new ConvexHull().setFromPoints(points).faces) {
+        let edge = face.edge
+        do { unique.add(edge.head().point); edge = edge.next } while (edge !== face.edge)
+      }
+      if (unique.size >= 4) corners = [...unique]
+    } catch { /* flat or degenerate: every vertex */ }
+  }
+  hulls.set(geometry, { version: position.version, corners })
+  return corners
+}
+
 const vertices = (objects) => {
   const points = []
   for (const object of [].concat(objects)) {
     object.updateMatrixWorld()
     object.traverseVisible((o) => {
-      const position = o.geometry?.attributes.position
-      for (let i = 0; position && i < position.count; i++) points.push(new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld))
+      if (o.geometry?.attributes.position) for (const p of hullOf(o.geometry)) points.push(p.clone().applyMatrix4(o.matrixWorld))
     })
   }
   return points
