@@ -57,10 +57,11 @@ for (const model of wanted.length > 0 ? order.filter((m) => wanted.includes(m.na
   console.log(`[${model.source}] ${[model.glb, model.image, ...optionImages, model.stl].filter(Boolean).join(', ')} (${Date.now() - started} ms)`)
 }
 if (wanted.length === 0) {
-  const { png, glb } = await buildHero(renderer)
+  const { png, glb, views } = await buildHero(renderer)
   write('site/robot-hero.png', png)
   write('site/robot-hero.glb', glb)
-  console.log(`[hero] site/robot-hero.png, site/robot-hero.glb (${(glb.length / 1e6).toFixed(2)} MB)`)
+  for (const [name, view] of Object.entries(views)) write(`site/robot-${name}.png`, view)
+  console.log(`[hero] site/robot-hero.png, site/robot-hero.glb (${(glb.length / 1e6).toFixed(2)} MB), ${Object.keys(views).map((n) => `site/robot-${n}.png`).join(', ')}`)
 }
 await renderer.close()
 write(`${MODELS_DIR}/index.json`, JSON.stringify(modelIndex(), null, 2))
