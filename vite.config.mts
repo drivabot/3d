@@ -2,7 +2,7 @@
 // The viewer site (TanStack Start). Dev: models evaluated live (scripts/vite-models.mjs). Build: a static-data site
 // reading the GLBs `pnpm build` wrote under public/models/.
 
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { nitro } from 'nitro/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -12,7 +12,7 @@ export default defineConfig(({ command }) => ({
   resolve: { tsconfigPaths: true },
   envPrefix: ['VITE_', 'WEB_'], // WEB_URL: drivabot.com's pages, the local web app in dev (.env.local)
   server: {
-    port: Number(process.env.PORT) || 4312,
+    port: Number(process.env.PORT ?? loadEnv('development', process.cwd(), 'PORT').PORT) || 4312,
     strictPort: true,
   },
   plugins: [

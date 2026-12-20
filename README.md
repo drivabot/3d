@@ -80,7 +80,7 @@ sketches extruded or revolved, parts built on the hardware they hold. Units are 
 pnpm install
 pnpm build          # every model -> public/models/ (GLB), images/, stl/ and the tables above
 pnpm build camera-ir-175   # a single model
-pnpm dev            # live viewer on http://localhost:4312, reloads on every code change; M: measure (snaps to hole centers), I: inspect (copies a line naming the clicked point), left button held + W A S D Q E: move, the drag then looks around from the camera (the wheel moves at the same pace), H: held hardware see-through, X: x-ray, D: dimensions, T: through the part; Display: the options (choices, parts, exploded) and the printed parts' colors; the address holds it all (options, colors, display, joints, camera) to share a view
+porlocal run viewer # (pnpm dev without porlocal) live viewer, its URL in the output, reloads on every code change; M: measure (snaps to hole centers), I: inspect (copies a line naming the clicked point), left button held + W A S D Q E: move, the drag then looks around from the camera (the wheel moves at the same pace), H: held hardware see-through, X: x-ray, D: dimensions, T: through the part; Display: the options (choices, parts, exploded) and the printed parts' colors; the address holds it all (options, colors, display, joints, camera) to share a view
 pnpm build:site     # the viewer site (reads public/models/), then: pnpm start
 ```
 
